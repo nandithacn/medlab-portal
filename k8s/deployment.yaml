@@ -13,13 +13,13 @@ spec:
         app: medlab-portal
     spec:
       containers:
-      - name: medlab-portal
-        image: YOUR_DOCKERHUB_USERNAME/medlab-portal:latest
-        ports:
-        - containerPort: 5000
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 5000
-          initialDelaySeconds: 5
-          periodSeconds: 10
+        - name: medlab-portal
+          image: nandithanandu/medlab-portal:latest
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
