@@ -2,10 +2,10 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "nandithanandu/medlab-portal"
-        IMAGE_TAG  = "${BUILD_NUMBER}"
-    }
-
+    IMAGE_NAME = "nandithanandu/medlab-portal"
+    IMAGE_TAG  = "${BUILD_NUMBER}"
+    PATH       = "C:\\Users\\Admin\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+}
     stages {
         stage('Checkout Code') {
             steps {
