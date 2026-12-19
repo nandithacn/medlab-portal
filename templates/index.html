@@ -245,8 +245,8 @@
           <div class="modal-body p-4">
             <div class="row g-3">
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Patient ID</label>
-                <input type="text" class="form-control" name="patient_id" placeholder="e.g. PT-1006" />
+                <label class="form-label fw-semibold">Patient ID (Unique)</label>
+                <input type="text" class="form-control" name="patient_id" placeholder="Auto-generated if blank" />
               </div>
               <div class="col-md-5">
                 <label class="form-label fw-semibold">Patient Name *</label>
@@ -486,6 +486,9 @@
         renderAll();
         e.target.reset();
         bootstrap.Modal.getInstance(document.getElementById('addReportModal')).hide();
+      } else {
+        const err = await res.json();
+        alert(err.error || 'Could not save report.');
       }
     });
 

@@ -96,9 +96,22 @@ def get_reports():
 def add_report():
     global next_id
     data = request.get_json() or {}
+    patient_id = (data.get("patient_id") or "").strip().upper()
+
+    if not patient_id:
+        # Auto-generate a unique ID if left blank
+        existing_ids = {r["patient_id"].upper() for r in reports}
+        while f"PT-{1000 + next_id}" in existing_ids:
+            next_id += 1
+        patient_id = f"PT-{1000 + next_id}"
+    else:
+        # Reject duplicate Patient IDs
+        if any(r["patient_id"].upper() == patient_id for r in reports):
+            return jsonify({"error": f"Patient ID '{patient_id}' already exists. Please use a unique ID."}), 409
+
     new_report = {
         "id": next_id,
-        "patient_id": data.get("patient_id") or f"PT-{1000 + next_id}",
+        "patient_id": patient_id,
         "patient_name": data.get("patient_name", "Unknown"),
         "age": int(data.get("age") or 0),
         "gender": data.get("gender", "Other"),
